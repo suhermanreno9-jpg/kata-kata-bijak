@@ -72,7 +72,7 @@ h1{margin:0;font-size:clamp(28px,5vw,42px);line-height:1.05;font-weight:800;lett
   </header>
   <div class="status" id="status"><span class="dot"></span><span id="statusText">Menghubungkan database...</span></div>
   <div class="sticky">
-    <div class="tools"><input class="search" id="uname" placeholder="Masukkan ID / Username" autocomplete="off" autocapitalize="off" spellcheck="false"><input class="search" id="search" type="search" placeholder="Cari template..." autocomplete="off"></div>
+    <div class="tools"><input class="search" id="uname" placeholder="ID / Username (khusus kategori RESET)" autocomplete="off" autocapitalize="off" spellcheck="false"><input class="search" id="search" type="search" placeholder="Cari template..." autocomplete="off"></div>
     <div class="filters" id="filters"></div>
   </div>
   <section id="topSec" hidden><div class="sec"><h2>Paling sering dipakai</h2><button class="reset" id="resetUse">Atur ulang</button></div><div class="grid mini" id="top"></div></section>
@@ -93,7 +93,9 @@ const $=id=>document.getElementById(id);
 let allButtons=[],activeCategory='Semua',subscribed=false;
 function esc(s){return String(s??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
 function hue(s){let h=0;for(const ch of String(s||'Umum'))h=(h*31+ch.charCodeAt(0))%360;return `hsl(${h} 70% 62%)`}
-function fill(b){const u=$('uname').value.trim();return String(b.message??'').replace(/\{username\}/gi,u||'{username}').replace(/\{password\}/gi,b.password||'')}
+const FILL_CATEGORY='RESET'; /* {username} dan {password} hanya terisi di kategori ini */
+function canFill(b){return String(b.category||'').trim().toUpperCase()===FILL_CATEGORY}
+function fill(b){if(!canFill(b))return String(b.message??'');const u=$('uname').value.trim();return String(b.message??'').replace(/\{username\}/gi,u||'{username}').replace(/\{password\}/gi,b.password||'')}
 function getUse(){try{return JSON.parse(localStorage.getItem('wdUsage'))||{}}catch(e){return{}}}
 function addUse(id){try{const u=getUse();u[id]=(u[id]||0)+1;localStorage.setItem('wdUsage',JSON.stringify(u))}catch(e){}}
 function unmark(x){x.classList.remove('copied');const h=x.querySelector('.hint');if(h&&x.dataset.h!==undefined)h.textContent=x.dataset.h}
@@ -128,7 +130,7 @@ let tm;
 async function copyText(card){
   const b=allButtons.find(x=>String(x.id)===card.dataset.id);if(!b)return;
   const t=$('toast');
-  if(/\{username\}/i.test(b.message||'')&&!$('uname').value.trim()){
+  if(canFill(b)&&/\{username\}/i.test(b.message||'')&&!$('uname').value.trim()){
     t.classList.add('err');t.textContent='Isi ID / Username dulu';t.classList.add('show');
     const u=$('uname');u.classList.remove('shake');void u.offsetWidth;u.classList.add('shake');u.focus();
     clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('show'),1600);return}
