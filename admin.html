@@ -106,8 +106,8 @@ body.sorting,body.sorting *{-webkit-user-select:none!important;user-select:none!
       <div style="height:14px"></div>
       <div class="field"><label for="title">Nama tombol</label><input id="title" placeholder="Contoh: WD LAMA" maxlength="60"></div>
       <div class="field"><label for="category">Kategori</label><input id="category" placeholder="Ketik kategori, contoh: Motivasi" maxlength="30" autocomplete="off"></div>
-      <div class="field"><label for="btnPass">Password (opsional)</label><input id="btnPass" placeholder="Contoh: 123aaa" maxlength="80" autocomplete="off"><div class="hint"><span>Muncul di kalimat lewat {password}.</span></div></div>
-      <div class="field"><label for="message">Isi kalimat</label><textarea id="message" placeholder="Contoh:&#10;USERNAME: {username}&#10;PASSWORD: {password}"></textarea><div class="hint"><span>Tulis {username} dan {password} untuk bagian yang terisi otomatis.</span><span id="charCount">0 karakter</span></div></div>
+      <div class="field"><label for="btnPass">Password (opsional)</label><input id="btnPass" placeholder="Contoh: 123aaa" maxlength="80" autocomplete="off"><div class="hint"><span>Muncul lewat {password}, khusus kategori RESET.</span></div></div>
+      <div class="field"><label for="message">Isi kalimat</label><textarea id="message" placeholder="Contoh:&#10;USERNAME: {username}&#10;PASSWORD: {password}"></textarea><div class="hint"><span>{username} dan {password} hanya terisi otomatis di kategori RESET.</span><span id="charCount">0 karakter</span></div></div>
       <div class="actions"><button class="primary" onclick="saveButton()" id="saveBtn">Simpan tombol</button><button onclick="resetForm()" id="cancelBtn">Bersihkan</button></div>
     </section>
 
