@@ -103,7 +103,7 @@ async function load(){
   const {data,error}=await db.from('buttons').select('*').order('sort_order').order('title');
   if(error){setStatus('Database belum siap: '+error.message,'err');render();return}
   allButtons=data||[];setStatus('Tersambung ke database online','on');render();
-  if(!subscribed){subscribed=true;db.channel('buttons-live').on('postgres_changes',{event:'*',schema:'public',table:'buttons'},()=>load()).subscribe()}
+  if(!subscribed){subscribed=true;db.channel('buttons-live').on('postgres_changes',{event:'*',schema:'public',table:'buttons'},()=>{clearTimeout(window._lt);window._lt=setTimeout(load,500)}).subscribe()}
 }
 function render(){
   const cats=['Semua',...new Set(allButtons.map(x=>x.category||'Umum'))];
