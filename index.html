@@ -58,6 +58,9 @@ h1{margin:0;font-size:clamp(28px,5vw,42px);line-height:1.05;font-weight:800;lett
 .pop.show{display:flex;animation:fade .25s}
 .pop-box{position:relative;max-width:min(92vw,560px);max-height:88vh;line-height:0;border-radius:16px;box-shadow:0 30px 80px -20px #000;animation:rise .3s}
 .pop-box img,.pop-box video{display:block;width:auto;height:min(72vh,480px);max-width:88vw;object-fit:contain;border-radius:16px;border:1px solid var(--line);background:#000}
+.pop-box.cut{box-shadow:none;border-radius:0}
+.pop-box.cut img{height:min(82vh,660px);border:0;border-radius:0;background:none;filter:drop-shadow(0 20px 32px rgba(0,0,0,.6))}
+.pop-box.cut .pop-x{top:8px;right:8px}
 .pop-x{position:absolute;top:-14px;right:-14px;width:36px;height:36px;padding:0;border-radius:50%;border:2px solid var(--bg);background:#fff;color:#0b111b;font-size:22px;font-weight:700;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px -4px #000;transition:transform .15s,background .15s}
 .pop-x:hover{background:#e2e8f0;transform:scale(1.08)}
 @media(max-width:480px){.pop-x{top:-10px;right:-6px}}
@@ -142,8 +145,8 @@ async function copyText(card){
   t.classList.remove('err');t.textContent='Tersalin: '+b.title;t.classList.add('show');
   clearTimeout(tm);tm=setTimeout(()=>{t.classList.remove('show');render()},1400);
 }
-/* Pop up muncul sekali per kunjungan (tidak muncul lagi saat kembali dari halaman admin). Isi POPUP_MEDIA dengan file di repo (popup.mp4, popup.gif) atau link. Kosongkan '' untuk menonaktifkan. */
-const POPUP_MEDIA='popup.mp4';
+/* Pop up muncul sekali per kunjungan (tidak muncul lagi saat kembali dari halaman admin). Isi POPUP_MEDIA dengan file di repo (popup.webp, popup.png, popup.mp4) atau link. Kosongkan '' untuk menonaktifkan. */
+const POPUP_MEDIA='popup.webp';
 (function(){
   if(!POPUP_MEDIA)return;
   const KEY='popupSeen';
@@ -151,7 +154,7 @@ const POPUP_MEDIA='popup.mp4';
   const pop=$('pop');
   const isVideo=/\.(mp4|webm)(\?.*)?$/i.test(POPUP_MEDIA);
   function close(){pop.classList.remove('show');document.body.style.overflow='';const v=pop.querySelector('video');if(v)v.pause()}
-  function open(el){try{sessionStorage.setItem(KEY,'1')}catch(e){}$('popMedia').replaceWith(el);pop.classList.add('show');document.body.style.overflow='hidden';$('popX').focus()}
+  function open(el){try{sessionStorage.setItem(KEY,'1')}catch(e){}if(el.tagName==='IMG')pop.querySelector('.pop-box').classList.add('cut');$('popMedia').replaceWith(el);pop.classList.add('show');document.body.style.overflow='hidden';$('popX').focus()}
   if(isVideo){
     const v=document.createElement('video');
     v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');
